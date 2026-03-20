@@ -1,0 +1,24 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install",
+  "regions": ["iad1"],
+  "functions": {
+    "src/app/api/leaderboard/route.ts": {
+      "maxDuration": 15
+    },
+    "src/app/api/whales/route.ts": {
+      "maxDuration": 10
+    },
+    "src/app/api/positions/route.ts": {
+      "maxDuration": 10
+    },
+    "src/app/api/signals/route.ts": {
+      "maxDuration": 10
+    },
+    "src/app/api/alerts/route.ts": {
+      "maxDuration": 10
+    }
+  }
+}

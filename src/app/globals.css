@@ -1,0 +1,292 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design tokens ──────────────────────────────────────── */
+:root {
+  --bg-base:     #07090e;
+  --bg-surface:  #0c0f1a;
+  --bg-elevated: #101623;
+  --bg-overlay:  #17202f;
+  --bg-border:   #1c2840;
+  --bg-border-h: #263550;
+
+  --brand:     #38bdf8;
+  --brand-dim: #0284c7;
+
+  --bull:     #10d9a0;
+  --bull-dim: #059669;
+
+  --bear:     #f43f5e;
+  --bear-dim: #be123c;
+
+  --warn:     #f59e0b;
+  --warn-dim: #b45309;
+
+  --text-primary:   #dde5f4;
+  --text-secondary: #7a90b4;
+  --text-muted:     #3d5070;
+
+  /* Transition presets */
+  --t-fast:    100ms ease;
+  --t-base:    180ms ease;
+  --t-smooth:  260ms cubic-bezier(.4,0,.2,1);
+  --t-spring:  380ms cubic-bezier(.34,1.56,.64,1);
+}
+
+/* ─── Base reset ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 3px; height: 3px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: var(--bg-border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--brand-dim); }
+
+/* ─── Selection ─────────────────────────────────────────── */
+::selection { background: rgba(56,189,248,.15); color: var(--brand); }
+
+/* ─── Component layer ────────────────────────────────────── */
+@layer components {
+
+  /* ── Cards ── */
+  .card {
+    @apply relative bg-bg-surface border border-bg-border rounded-2xl overflow-hidden;
+    box-shadow:
+      0 1px 2px rgba(0,0,0,.5),
+      0 0 0 0.5px rgba(255,255,255,.03) inset;
+    transition: border-color var(--t-smooth), box-shadow var(--t-smooth);
+  }
+  .card-hover {
+    @apply card cursor-pointer;
+    &:hover {
+      border-color: rgba(56,189,248,.2);
+      box-shadow:
+        0 6px 24px rgba(0,0,0,.6),
+        0 0 0 0.5px rgba(56,189,248,.12) inset,
+        0 0 30px rgba(56,189,248,.04);
+    }
+  }
+  .card-elevated {
+    @apply bg-bg-elevated border border-bg-border rounded-2xl;
+  }
+
+  /* ── Section header ── */
+  .section-title {
+    @apply font-display text-[10px] tracking-[2px] uppercase text-text-muted;
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-medium
+           transition-all select-none cursor-pointer rounded-xl
+           disabled:opacity-40 disabled:cursor-not-allowed;
+    transition-duration: 140ms;
+  }
+  .btn-primary {
+    @apply btn px-4 py-2 text-sm bg-brand text-bg-base font-semibold;
+    box-shadow: 0 0 0 0 rgba(56,189,248,0);
+    &:hover  { background: #7dd3fc; box-shadow: 0 0 20px rgba(56,189,248,.25); }
+    &:active { transform: scale(.97); }
+  }
+  .btn-secondary {
+    @apply btn px-4 py-2 text-sm bg-bg-elevated border border-bg-border text-text-primary;
+    &:hover  { border-color: var(--bg-border-h); background: var(--bg-overlay); }
+    &:active { transform: scale(.97); }
+  }
+  .btn-ghost {
+    @apply btn px-3 py-1.5 text-sm text-text-secondary;
+    &:hover { color: var(--text-primary); background: var(--bg-overlay); }
+  }
+  .btn-icon {
+    @apply btn p-2 text-text-muted rounded-lg;
+    &:hover { color: var(--text-primary); background: var(--bg-overlay); }
+    &:active { transform: scale(.93); }
+  }
+
+  /* ── Badges ── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-lg
+           text-[10px] font-mono font-semibold uppercase tracking-wider
+           border;
+  }
+  .badge-brand { @apply badge bg-brand/10 text-brand border-brand/20; }
+  .badge-bull  { @apply badge bg-bull/10  text-bull  border-bull/20;  }
+  .badge-bear  { @apply badge bg-bear/10  text-bear  border-bear/20;  }
+  .badge-warn  { @apply badge bg-warn/10  text-warn  border-warn/20;  }
+  .badge-dim   { @apply badge bg-bg-overlay text-text-muted border-bg-border; }
+
+  /* ── Numbers ── */
+  .num        { @apply font-mono tabular-nums; }
+  .num-bull   { @apply num text-bull; }
+  .num-bear   { @apply num text-bear; }
+  .num-brand  { @apply num text-brand; }
+  .num-muted  { @apply num text-text-muted; }
+
+  /* ── Live pip ── */
+  .live-pip {
+    @apply relative flex-shrink-0;
+    width: 6px; height: 6px;
+    &::before {
+      content: '';
+      @apply absolute inset-0 rounded-full bg-bull opacity-60;
+      animation: ping 2s ease-out infinite;
+    }
+    &::after {
+      content: '';
+      @apply absolute inset-0.5 rounded-full bg-bull;
+    }
+  }
+
+  /* ── Skeleton ── */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--bg-elevated) 25%,
+      var(--bg-overlay)  50%,
+      var(--bg-elevated) 75%
+    );
+    background-size: 400% 100%;
+    animation: skeleton-sweep 1.8s ease-in-out infinite;
+    @apply rounded-lg;
+  }
+
+  /* ── Table base ── */
+  .data-table {
+    @apply w-full;
+    th {
+      @apply text-[10px] font-mono uppercase tracking-[1.5px] text-text-muted
+             py-2.5 px-4 border-b border-bg-border font-medium;
+    }
+    td {
+      @apply py-2.5 px-4 border-b border-bg-border/60;
+      transition: background var(--t-fast);
+    }
+    tbody tr {
+      transition: background var(--t-fast);
+      &:hover td { background: rgba(26,34,53,.5); }
+      &:last-child td { border-bottom: none; }
+    }
+  }
+
+  /* ── Filter pill ── */
+  .filter-pill {
+    @apply px-3 py-1 rounded-full text-[11px] font-medium border transition-all;
+    transition-duration: 120ms;
+    color: var(--text-secondary);
+    border-color: transparent;
+    &:hover { color: var(--text-primary); border-color: var(--bg-border); background: var(--bg-overlay); }
+    &.active {
+      color: var(--text-primary);
+      background: var(--bg-overlay);
+      border-color: var(--bg-border-h);
+    }
+  }
+
+  /* ── Glow text ── */
+  .glow-brand { color: var(--brand); text-shadow: 0 0 20px rgba(56,189,248,.4); }
+  .glow-bull  { color: var(--bull);  text-shadow: 0 0 20px rgba(16,217,160,.4); }
+  .glow-bear  { color: var(--bear);  text-shadow: 0 0 20px rgba(244,63,94,.4);  }
+
+  /* ── Hover row ── */
+  .hover-row {
+    transition: background var(--t-fast);
+    border-left: 2px solid transparent;
+    &:hover { background: rgba(255,255,255,.02); }
+    &.selected {
+      background: linear-gradient(90deg,
+        rgba(56,189,248,.07) 0%,
+        rgba(56,189,248,.02) 100%);
+      border-left-color: var(--brand);
+    }
+  }
+
+  /* ── Grid bg ── */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(28,40,64,.4) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(28,40,64,.4) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+}
+
+/* ─── Utilities ──────────────────────────────────────────── */
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .tab-nums { font-variant-numeric: tabular-nums; }
+  .text-balance { text-wrap: balance; }
+  .gpu { will-change: transform; transform: translateZ(0); }
+}
+
+/* ─── Keyframes ──────────────────────────────────────────── */
+@keyframes ping {
+  0%   { transform: scale(1);   opacity: .6; }
+  70%  { transform: scale(2.2); opacity: 0;  }
+  100% { transform: scale(2.2); opacity: 0;  }
+}
+@keyframes skeleton-sweep {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes glow-pulse {
+  0%,100% { opacity: 1; }
+  50%      { opacity: .5; }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-up       { animation: fade-up       280ms ease both; }
+.animate-fade-in       { animation: fade-in        220ms ease both; }
+.animate-slide-right   { animation: slide-in-right 280ms ease both; }
+.animate-scale-in      { animation: scale-in       220ms ease both; }
+.animate-ticker        { animation: ticker 24s linear infinite; }
+.animate-glow-pulse    { animation: glow-pulse 2.4s ease-in-out infinite; }
+
+/* ─── Recharts overrides ─────────────────────────────────── */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: var(--bg-border) !important;
+  stroke-opacity: .8 !important;
+}
+.recharts-tooltip-cursor { fill: rgba(255,255,255,.025) !important; }
+.recharts-default-tooltip {
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--bg-border) !important;
+  border-radius: 10px !important;
+  padding: 10px 14px !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.5) !important;
+}
+.recharts-tooltip-item        { color: var(--text-primary) !important; }
+.recharts-legend-item-text    { color: var(--text-secondary) !important; font-size: .7rem !important; }
